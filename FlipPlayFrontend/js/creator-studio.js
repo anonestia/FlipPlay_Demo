@@ -41,6 +41,7 @@ function startEdit(media) {
 
     document.getElementById('media-id').value = media.id;
     document.getElementById('title').value = media.title ?? '';
+    document.getElementById('synopsis').value = media.synopsis ?? '';
     document.getElementById('genre').value = media.genre ?? '';
     document.getElementById('type').value = media.type ?? '';
     document.getElementById('rating').value = media.rating ?? '';
@@ -148,6 +149,7 @@ function initForm() {
         const formData = new FormData();
         const textFields = [
             'title',
+            'synopsis',
             'genre',
             'type',
             'rating',

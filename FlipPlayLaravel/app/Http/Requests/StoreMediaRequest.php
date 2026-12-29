@@ -26,6 +26,7 @@ class StoreMediaRequest extends FormRequest
             'title' => $isPatch
                 ? ['sometimes', 'string', 'max:255', $titleRule]
                 : ['required', 'string', 'max:255', $titleRule],
+            'synopsis' => ['sometimes', 'nullable', 'string'],
             'type' => $isPatch
                 ? ['sometimes', 'nullable', 'string', 'max:100']
                 : ['nullable', 'string', 'max:100'],

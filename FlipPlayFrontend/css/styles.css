@@ -217,7 +217,8 @@ label {
 }
 
 input,
-select {
+select,
+textarea {
     width: 100%;
     padding: 0.6rem 0.75rem;
     border-radius: 8px;
@@ -225,10 +226,12 @@ select {
     background: var(--bg);
     color: var(--text);
     font-size: 0.92rem;
+    font-family: inherit;
 }
 
 input:focus,
-select:focus {
+select:focus,
+textarea:focus {
     outline: 2px solid var(--primary);
     border-color: transparent;
 }
@@ -398,4 +401,74 @@ th {
 
 .hidden {
     display: none !important;
+}
+
+/* Quiz Styles */
+.score-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.score-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.quiz-card {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.quiz-synopsis {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin: 1rem 0 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text);
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.quiz-option-btn {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.95rem;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: rgba(56, 189, 248, 0.12);
+}
+
+.quiz-option-btn.correct {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.quiz-option-btn.incorrect {
+    background: rgba(248, 113, 113, 0.18);
+    border-color: var(--danger);
+    color: var(--danger);
 }

@@ -4,11 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Media extends Model
 {
     protected $fillable = [
         'title',
+        'synopsis',
         'type',
         'genre',
         'rating',
@@ -29,5 +31,10 @@ class Media extends Model
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'media_user')->withTimestamps();
+    }
+
+    public function quizQuestions(): HasMany
+    {
+        return $this->hasMany(QuizQuestion::class, 'correct_media_id');
     }
 }

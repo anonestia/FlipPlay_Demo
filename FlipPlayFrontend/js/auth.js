@@ -67,6 +67,7 @@ export function renderNavbar(user, activePage = '') {
         <a href="index.html" class="brand">Flip<span>Play</span></a>
         <div class="nav-links">
             <a href="index.html" class="${activePage === 'catalog' ? 'active' : ''}">Catalog</a>
+            <a href="quiz.html" class="${activePage === 'quiz' ? 'active' : ''}">Quiz</a>
             ${isCreator ? `<a href="creator-studio.html" class="${activePage === 'studio' ? 'active' : ''}">Creator Studio</a>` : ''}
             ${
                 user

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Title Quiz - FlipPlay</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav id="navbar" class="navbar"></nav>
+
+    <main class="container">
+        <div id="quiz-auth-loading" class="loading-box">
+            <span class="spinner"></span>
+            <span>Checking your session...</span>
+        </div>
+
+        <div id="quiz-content" class="hidden">
+            <div class="page-header">
+                <div>
+                    <h1>Media Title Guessing</h1>
+                    <p class="subtitle">Read the synopsis and guess the correct media title.</p>
+                </div>
+                <div class="score-badge">
+                    <span>Your Score:</span>
+                    <span id="quiz-score" class="score-value">0</span>
+                </div>
+            </div>
+
+            <div class="card quiz-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                    <h2 class="section-title" style="margin-bottom: 0;">Synopsis</h2>
+                    <button type="button" id="new-question-btn" class="btn btn-primary btn-sm">New Question</button>
+                </div>
+
+                <div id="quiz-alert" class="alert hidden" role="alert" style="margin-top: 1rem; margin-bottom: 0;"></div>
+
+                <div id="quiz-loading" class="loading-box hidden" style="margin-top: 1rem;">
+                    <span class="spinner"></span>
+                    <span>Loading question...</span>
+                </div>
+
+                <div id="quiz-question-box" class="hidden">
+                    <div id="quiz-synopsis" class="quiz-synopsis"></div>
+                    <div id="quiz-options" class="quiz-options"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="env.js" onerror="void 0"></script>
+    <script type="module" src="js/quiz.js"></script>
+</body>
+</html>
