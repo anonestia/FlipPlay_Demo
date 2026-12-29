@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - FlipPlay</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav id="navbar" class="navbar"></nav>
+
+    <main class="auth-container">
+        <div class="card">
+            <h1 style="margin-bottom: 0.25rem;">Create Account</h1>
+            <p class="subtitle" style="margin-bottom: 1.25rem;">Register as a regular User or a Creator.</p>
+
+            <div id="register-alert" class="alert hidden" role="alert"></div>
+
+            <form id="register-form" novalidate>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                    <div class="field-error" data-error-for="name"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    <div class="field-error" data-error-for="email"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Minimum 6 characters" required>
+                    <div class="field-error" data-error-for="password"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" name="role">
+                        <option value="user">User (Browse &amp; Save Collection)</option>
+                        <option value="creator">Creator (Access Creator Studio)</option>
+                    </select>
+                    <div class="field-error" data-error-for="role"></div>
+                </div>
+
+                <button type="submit" id="register-submit" class="btn btn-primary" style="width: 100%;">Register</button>
+            </form>
+
+            <p class="subtitle" style="margin-top: 1rem; text-align: center;">
+                Already have an account? <a href="login.html">Login here</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="env.js" onerror="void 0"></script>
+    <script type="module">
+        import { initRegisterPage, renderNavbar } from './js/auth.js';
+        renderNavbar(null, 'register');
+        initRegisterPage();
+    </script>
+</body>
+</html>

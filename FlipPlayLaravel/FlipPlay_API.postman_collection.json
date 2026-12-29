@@ -1,0 +1,321 @@
+{
+	"info": {
+		"_postman_id": "7f3a2c10-9c44-4b3a-a512-112233445566",
+		"name": "FlipPlay API (Module 6)",
+		"description": "Postman collection for testing FlipPlay REST API: JWT Authentication, Public Catalog, User Collection, and Role-Protected Creator Studio with File Upload.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000/api",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register Creator",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Nolan Creator\",\n  \"email\": \"creator@flipplay.test\",\n  \"password\": \"password123\",\n  \"role\": \"creator\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Register User",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Regular Viewer\",\n  \"email\": \"viewer@flipplay.test\",\n  \"password\": \"password123\",\n  \"role\": \"user\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login (Saves Token)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const json = pm.response.json();",
+									"if (json.token) {",
+									"    pm.collectionVariables.set('token', json.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"creator@flipplay.test\",\n  \"password\": \"password123\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Get Current User (/auth/me)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "me"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Public Catalog",
+			"item": [
+				{
+					"name": "List Media",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/media",
+							"host": ["{{base_url}}"],
+							"path": ["media"]
+						}
+					}
+				},
+				{
+					"name": "Get Media Detail",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/media/1",
+							"host": ["{{base_url}}"],
+							"path": ["media", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "User Collection (Protected)",
+			"item": [
+				{
+					"name": "Get User Collection",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/users/1/collection",
+							"host": ["{{base_url}}"],
+							"path": ["users", "1", "collection"]
+						}
+					}
+				},
+				{
+					"name": "Add Media to Collection",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"media_id\": 1\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/users/1/collection",
+							"host": ["{{base_url}}"],
+							"path": ["users", "1", "collection"]
+						}
+					}
+				},
+				{
+					"name": "Remove Media from Collection",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/users/1/collection/1",
+							"host": ["{{base_url}}"],
+							"path": ["users", "1", "collection", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Creator Studio (Role: creator)",
+			"item": [
+				{
+					"name": "List Creator Studio Media",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media"]
+						}
+					}
+				},
+				{
+					"name": "Create Media with File Upload",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "title", "value": "Interstellar", "type": "text" },
+								{ "key": "type", "value": "movie", "type": "text" },
+								{ "key": "genre", "value": "Sci-Fi", "type": "text" },
+								{ "key": "rating", "value": "8.7", "type": "text" },
+								{ "key": "duration_minutes", "value": "169", "type": "text" },
+								{ "key": "director", "value": "Christopher Nolan", "type": "text" },
+								{ "key": "file", "type": "file", "src": [] }
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media"]
+						}
+					}
+				},
+				{
+					"name": "Get Creator Studio Media Detail",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media/1",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Media with File (Method Spoofing PATCH)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "_method", "value": "PATCH", "type": "text" },
+								{ "key": "rating", "value": "9.1", "type": "text" },
+								{ "key": "file", "type": "file", "src": [] }
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media/1",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Media",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media/1",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media", "1"]
+						}
+					}
+				}
+			]
+		}
+	]
+}

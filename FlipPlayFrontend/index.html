@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay - Media Catalog</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav id="navbar" class="navbar"></nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>FlipPlay Catalog</h1>
+                <p class="subtitle">Browse movies, games, and media uploaded via Creator Studio.</p>
+            </div>
+        </div>
+
+        <div id="catalog-alert" class="alert hidden" role="alert"></div>
+
+        <form id="search-form" class="toolbar">
+            <input type="text" id="search-input" placeholder="Search by title...">
+            <button type="submit" class="btn btn-secondary">Search</button>
+            <button type="button" id="reset-search" class="btn btn-secondary">Reset</button>
+        </form>
+
+        <div id="catalog-loading" class="loading-box hidden">
+            <span class="spinner"></span>
+            <span>Loading FlipPlay catalog...</span>
+        </div>
+
+        <div id="catalog-grid" class="grid"></div>
+
+        <section id="collection-section" class="section hidden">
+            <h2 class="section-title">My Collection</h2>
+            <div id="collection-alert" class="alert hidden" role="alert"></div>
+            <div id="collection-loading" class="loading-box hidden">
+                <span class="spinner"></span>
+                <span>Loading your collection...</span>
+            </div>
+            <div id="collection-grid" class="grid"></div>
+        </section>
+    </main>
+
+    <script src="env.js" onerror="void 0"></script>
+    <script type="module" src="js/catalog.js"></script>
+</body>
+</html>

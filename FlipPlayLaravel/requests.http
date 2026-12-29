@@ -1,0 +1,198 @@
+@baseUrl = http://127.0.0.1:8000/api
+@creatorToken = {{loginCreator.response.body.token}}
+@userToken = {{loginUser.response.body.token}}
+
+### ==========================================
+### A. AUTHENTICATION (Register, Login, Me, Logout)
+### ==========================================
+
+### 1. Register a 'creator' account (201)
+POST {{baseUrl}}/auth/register
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Nolan Creator",
+  "email": "creator@flipplay.test",
+  "password": "password123",
+  "role": "creator"
+}
+
+### 2. Register a regular 'user' account (201)
+POST {{baseUrl}}/auth/register
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Regular Viewer",
+  "email": "viewer@flipplay.test",
+  "password": "password123",
+  "role": "user"
+}
+
+### 3. Login as Creator (200 - saves @creatorToken)
+# @name loginCreator
+POST {{baseUrl}}/auth/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "creator@flipplay.test",
+  "password": "password123"
+}
+
+### 4. Login as Regular User (200 - saves @userToken)
+# @name loginUser
+POST {{baseUrl}}/auth/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "viewer@flipplay.test",
+  "password": "password123"
+}
+
+### 5. Protected /api/me WITHOUT Token (Failure -> 401)
+GET {{baseUrl}}/auth/me
+Accept: application/json
+
+### 6. Protected /api/me WITH Bearer Token (Happy -> 200)
+GET {{baseUrl}}/auth/me
+Accept: application/json
+Authorization: Bearer {{creatorToken}}
+
+### ==========================================
+### B. PUBLIC ROUTES (No Token Needed)
+### ==========================================
+
+### 7. Public List Media (200)
+GET {{baseUrl}}/media
+Accept: application/json
+
+### ==========================================
+### C. ROLE MIDDLEWARE & CREATOR STUDIO + FILE UPLOAD
+### ==========================================
+
+### 8. Regular 'user' tries Creator Studio (Failure -> 403 Forbidden)
+POST {{baseUrl}}/creator-studio/media
+Accept: application/json
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "title": "Blocked Movie",
+  "genre": "Action"
+}
+
+### 9. 'creator' Creates Media WITH File Upload in Creator Studio (Happy -> 201)
+POST {{baseUrl}}/creator-studio/media
+Accept: application/json
+Authorization: Bearer {{creatorToken}}
+Content-Type: multipart/form-data; boundary=FlipPlayBoundary
+
+--FlipPlayBoundary
+Content-Disposition: form-data; name="title"
+
+Interstellar
+--FlipPlayBoundary
+Content-Disposition: form-data; name="type"
+
+movie
+--FlipPlayBoundary
+Content-Disposition: form-data; name="genre"
+
+Sci-Fi
+--FlipPlayBoundary
+Content-Disposition: form-data; name="rating"
+
+8.7
+--FlipPlayBoundary
+Content-Disposition: form-data; name="duration_minutes"
+
+169
+--FlipPlayBoundary
+Content-Disposition: form-data; name="director"
+
+Christopher Nolan
+--FlipPlayBoundary
+Content-Disposition: form-data; name="file"; filename="sample.png"
+Content-Type: image/png
+
+< ./sample.png
+--FlipPlayBoundary--
+
+### 10. File Upload Validation Failure - Invalid File Type (Failure -> 422)
+POST {{baseUrl}}/creator-studio/media
+Accept: application/json
+Authorization: Bearer {{creatorToken}}
+Content-Type: multipart/form-data; boundary=FlipPlayBoundary
+
+--FlipPlayBoundary
+Content-Disposition: form-data; name="title"
+
+Invalid File Test
+--FlipPlayBoundary
+Content-Disposition: form-data; name="genre"
+
+Drama
+--FlipPlayBoundary
+Content-Disposition: form-data; name="file"; filename="composer.json"
+Content-Type: application/json
+
+< ./composer.json
+--FlipPlayBoundary--
+
+### 11. 'creator' Lists Creator Studio Media (Happy -> 200)
+GET {{baseUrl}}/creator-studio/media
+Accept: application/json
+Authorization: Bearer {{creatorToken}}
+
+### 12. 'creator' Updates Media + Replaces File (POST + _method=PATCH -> 200)
+POST {{baseUrl}}/creator-studio/media/1
+Accept: application/json
+Authorization: Bearer {{creatorToken}}
+Content-Type: multipart/form-data; boundary=FlipPlayBoundary
+
+--FlipPlayBoundary
+Content-Disposition: form-data; name="_method"
+
+PATCH
+--FlipPlayBoundary
+Content-Disposition: form-data; name="rating"
+
+9.1
+--FlipPlayBoundary
+Content-Disposition: form-data; name="file"; filename="sample.png"
+Content-Type: image/png
+
+< ./sample.png
+--FlipPlayBoundary--
+
+### ==========================================
+### D. PROTECTED USER COLLECTION & LOGOUT
+### ==========================================
+
+### 13. Add Media to User Collection WITH Token (Happy -> 200)
+POST {{baseUrl}}/users/2/collection
+Accept: application/json
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "media_id": 1
+}
+
+### 14. View User Collection WITH Token (Happy -> 200)
+GET {{baseUrl}}/users/2/collection
+Accept: application/json
+Authorization: Bearer {{userToken}}
+
+### 15. Delete Media in Creator Studio (Cleanup / Happy -> 200)
+DELETE {{baseUrl}}/creator-studio/media/1
+Accept: application/json
+Authorization: Bearer {{creatorToken}}
+
+### 16. Logout User (Happy -> 200)
+POST {{baseUrl}}/auth/logout
+Accept: application/json
+Authorization: Bearer {{userToken}}

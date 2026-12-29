@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio - FlipPlay</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav id="navbar" class="navbar"></nav>
+
+    <main class="container">
+        <div id="studio-guard-loading" class="loading-box">
+            <span class="spinner"></span>
+            <span>Verifying Creator Studio access...</span>
+        </div>
+
+        <div id="studio-forbidden" class="card hidden">
+            <div class="alert alert-error" style="margin-bottom: 1rem;">
+                403 Forbidden — You do not have permission to access Creator Studio. Only users with the <strong>creator</strong> role can manage content.
+            </div>
+            <a href="index.html" class="btn btn-secondary">Back to Catalog</a>
+        </div>
+
+        <div id="studio-content" class="hidden">
+            <div class="page-header">
+                <div>
+                    <h1>Creator Studio</h1>
+                    <p class="subtitle">Create, update, and delete FlipPlay media with cover image uploads.</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 2rem;">
+                <h2 id="form-heading" class="section-title">Add New Media</h2>
+                <div id="studio-form-alert" class="alert hidden" role="alert"></div>
+
+                <form id="media-form" novalidate>
+                    <input type="hidden" id="media-id" name="id">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">Title *</label>
+                            <input type="text" id="title" name="title" placeholder="e.g. Interstellar" required>
+                            <div class="field-error" data-error-for="title"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="genre">Genre *</label>
+                            <input type="text" id="genre" name="genre" placeholder="e.g. Sci-Fi" required>
+                            <div class="field-error" data-error-for="genre"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Type</label>
+                            <input type="text" id="type" name="type" placeholder="movie / game">
+                            <div class="field-error" data-error-for="type"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rating">Rating (0 - 10)</label>
+                            <input type="number" step="0.1" min="0" max="10" id="rating" name="rating" placeholder="8.7">
+                            <div class="field-error" data-error-for="rating"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="duration_minutes">Duration (minutes)</label>
+                            <input type="number" min="1" id="duration_minutes" name="duration_minutes" placeholder="169">
+                            <div class="field-error" data-error-for="duration_minutes"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="director">Director</label>
+                            <input type="text" id="director" name="director" placeholder="Christopher Nolan">
+                            <div class="field-error" data-error-for="director"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="platform">Platform</label>
+                            <input type="text" id="platform" name="platform" placeholder="PC / PS5 / Streaming">
+                            <div class="field-error" data-error-for="platform"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="developer">Developer</label>
+                            <input type="text" id="developer" name="developer" placeholder="Studio name">
+                            <div class="field-error" data-error-for="developer"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="file">Cover Image (jpg, jpeg, png, webp, max 2MB)</label>
+                            <input type="file" id="file" name="file" accept="image/jpeg,image/png,image/webp">
+                            <div class="field-error" data-error-for="file"></div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+                        <button type="submit" id="studio-submit" class="btn btn-primary">Save Media</button>
+                        <button type="button" id="cancel-edit" class="btn btn-secondary hidden">Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">Published Media</h2>
+                <div id="studio-list-alert" class="alert hidden" role="alert"></div>
+                <div id="studio-list-loading" class="loading-box hidden">
+                    <span class="spinner"></span>
+                    <span>Loading Creator Studio media...</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cover</th>
+                                <th>Title</th>
+                                <th>Genre</th>
+                                <th>Type</th>
+                                <th>Rating</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studio-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="env.js" onerror="void 0"></script>
+    <script type="module" src="js/creator-studio.js"></script>
+</body>
+</html>
